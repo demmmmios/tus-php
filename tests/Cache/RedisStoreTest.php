@@ -6,7 +6,7 @@ use Exception;
 use Predis\Client;
 use TusPhp\Cache\RedisStore;
 use PHPUnit\Framework\TestCase;
-use Predis\Connection\ConnectionException;
+use Predis\PredisException;
 
 /**
  * @coversDefaultClass \TusPhp\Cache\RedisStore
@@ -40,7 +40,7 @@ class RedisStoreTest extends TestCase
             $connection->getRedis()->ping();
 
             static::$redisStore = $connection;
-        } catch (ConnectionException $e) {
+        } catch (PredisException $e) {
             static::$redisStore = false;
         }
 
@@ -82,7 +82,7 @@ class RedisStoreTest extends TestCase
         try {
             $redisStore->getRedis()->ping();
         } catch (Exception $e) {
-            $this->assertInstanceOf(ConnectionException::class, $e);
+            $this->assertInstanceOf(PredisException::class, $e);
         }
     }
 
